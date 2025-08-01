@@ -1,0 +1,86 @@
+<canvas id="canvas" width="500" height="500"></canvas>
+<script>
+    let canvas=document.getElementById("canvas")
+    let ctx=canvas.getContext("2d")
+    let cols=20
+    let cellwidth=canvas.height/cols
+    let snakeX=10
+    let snakeY=10
+    let direction="left"
+    let foodX =Math.floor(Math.random()*cols)
+    let foodY =Math.floor(Math.random()*cols)
+    let snake=[{x:10,y:10}]
+    let L=1;
+    setInterval(loop,200)
+    document.addEventListener("keydown",e=>{
+        if(e.keyCode=="87"){
+            direction="up"
+        }
+        if(e.keyCode=="83"){
+            direction="down"
+        }
+        if(e.keyCode=="65"){
+            direction="left"
+        }
+        if(e.keyCode=="68"){
+            direction="right"
+        }
+    })
+    function draw(){
+        ctx.clearRect(0,0,canvas.width,canvas.height)
+        ctx.fillStyle="black"
+        ctx.fillRect(0,0,canvas.width,canvas.height)
+        ctx.fillStyle="grey"
+        for(i=0;i<=cols;i++){
+            ctx.fillRect(i*cellwidth,0,1,canvas.height)
+        }
+         for(i=0;i<=cols;i++){
+            ctx.fillRect(0,i*cellwidth,canvas.height,1)
+        }
+        ctx.fillStyle="green"
+        ctx.fillRect(foodX*cellwidth,foodY*cellwidth,cellwidth,cellwidth)
+        ctx.fillStyle="yellow"
+        for(i=0;i<=L-1;i++){
+            ctx.fillRect(snake[snake.length-1-i].x*cellwidth,snake[snake.length-1-i].y*cellwidth,cellwidth,cellwidth)
+        }
+        requestAnimationFrame(draw)
+    }draw()
+
+    function loop(){
+        if(direction=="up"){
+            snakeY-=1
+        }
+         if(direction=="down"){
+            snakeY+=1
+        }
+         if(direction=="left"){
+            snakeX-=1
+        }
+         if(direction=="right"){
+            snakeX+=1
+        }
+        if(snakeX<=0||snakeY<=0||snakeX>=cols||snakeY>=cols){
+            snakeX=10
+            snakeY=10
+            L=1
+        }
+        if(L>=2){ 
+        for(i=1;i<=L-1;i++){
+            if(snake[snake.length-1].x==snake[snake.length-1-i].x&&snake[snake.length-1].y==snake[snake.length-1-i].y){
+                snakeX=10
+            snakeY=10
+            L=1
+            }}
+             
+        }
+        if(snakeX==foodX&&snakeY==foodY){
+            L+=1
+            foodX =Math.floor(Math.random()*cols)
+             foodY =Math.floor(Math.random()*cols)
+        }
+        snake.push({x:snakeX,y:snakeY})
+        console.log(direction)
+
+    }
+
+</script>
